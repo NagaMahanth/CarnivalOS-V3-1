@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CarnivalOS</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">Loading CarnivalOS…</div>
+  <script type="module">
+    import('./app.js').catch(error => {
+      const app = document.getElementById('app');
+      const heading = document.createElement('h2');
+      heading.textContent = 'CarnivalOS could not start';
+      const detail = document.createElement('pre');
+      detail.textContent = String(error.message || error);
+      detail.style.whiteSpace = 'pre-wrap';
+      app.replaceChildren(heading, detail);
+      console.error(error);
+    });
+  </script>
+</body>
+</html>
